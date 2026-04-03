@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RLAIF-V: Open-Source AI Feedback Leads to Super GPT-4V Trustworthiness</title>
+    <meta name="description" content="We introduce RLAIF-V, a novel framework that aligns MLLMs in a fully open-source paradigm for super GPT-4V trustworthiness. RLAIF-V maximally exploits the open-source feedback from two key perspectives: high-quality feedback data and online feedback learning algorithm. RLAIF-V 12B achieves super GPT-4V trustworthiness in both generative and discriminative tasks." />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body data-accent="blue" data-lang="en">
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__inner">
+          <p class="hero__eyebrow">CVPR 2025</p>
+          <h1 class="hero__title">RLAIF-V: Open-Source AI Feedback Leads to Super GPT-4V Trustworthiness</h1>
+
+          <div class="author-list">
+            <span class="author-chip">
+              Tianyu Yu
+            </span>
+            <span class="author-chip">
+              Haoye Zhang
+            </span>
+            <span class="author-chip">
+              Qiming Li
+            </span>
+            <span class="author-chip">
+              Jiayan Teng
+            </span>
+            <span class="author-chip">
+              Bowen Dong
+            </span>
+            <span class="author-chip">
+              Hongru Wang
+            </span>
+            <span class="author-chip">
+              Yuanqian Song
+            </span>
+            <span class="author-chip">
+              Chengyu Song
+            </span>
+            <span class="author-chip">
+              Changyi Zhang
+            </span>
+            <span class="author-chip">
+              Ziqi Liu
+            </span>
+            <span class="author-chip">
+              Zhiyu Li
+            </span>
+            <span class="author-chip">
+              Chenchen Zhang
+            </span>
+            <span class="author-chip">
+              Xiang Li
+            </span>
+            <span class="author-chip">
+              Yingliang Ma
+            </span>
+            <span class="author-chip">
+              Yancheng He
+            </span>
+            <span class="author-chip">
+              Ding Ma
+            </span>
+          </div>
+
+          <div class="affiliations">
+            <span><sup>1</sup> CVPR 2025</span>
+          </div>
+
+        </div>
+      </header>
+
+      <main class="main-layout">
+
+        <section class="panel panel--wide">
+          <figure class="teaser">
+            <img src="media/assets/logo.png" alt="RLAIF-V: Open-Source AI Feedback Leads to Super GPT-4V Trustworthiness" />
+          </figure>
+        </section>
+
+        <section class="panel prose-panel">
+          <div class="section-heading">
+            <span class="section-heading__kicker">Summary</span>
+            <h2>Abstract</h2>
+          </div>
+          <p class="abstract">We introduce RLAIF-V, a novel framework that aligns MLLMs in a fully open-source paradigm for super GPT-4V trustworthiness. RLAIF-V maximally exploits the open-source feedback from two key perspectives: high-quality feedback data and online feedback learning algorithm. RLAIF-V 12B achieves super GPT-4V trustworthiness in both generative and discriminative tasks.</p>
+
+        </section>
+
+          <section class="panel prose-panel" id="news-omit-in-toc">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>🎊 News &lt;!-- omit in toc --&gt;</h2>
+            </div>
+            <div class="prose"><ul>
+<li>[2025.03.01] 🎉 Our RLAIF-V is accepted by CVPR 2025! You can access the lastest version of the paper at <a href="https://arxiv.org/abs/2405.17220">here</a>.</li>
+<li>[2024.11.26] 🚀 We support <a href="https://github.com/RLHF-V/RLAIF-V?tab=readme-ov-file#train">LoRA</a> training now!</li>
+<li>[2024.05.28] 📃 Our paper is accesible at <a href="https://arxiv.org/abs/2405.17220">arXiv</a> now!</li>
+<li>[2024.05.20] 🔥 Our <a href="https://huggingface.co/datasets/openbmb/RLAIF-V-Dataset">RLAIF-V-Dataset</a> is used for training <a href="https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5">MiniCPM-Llama3-V 2.5</a>, which represents the first end-side  GPT-4V level MLLM!</li>
+<li>[2024.05.20] We open-source the code, weights (<a href="https://huggingface.co/openbmb/RLAIF-V-7B">7B</a>, <a href="https://huggingface.co/openbmb/RLAIF-V-12B">12B</a>) and <a href="https://huggingface.co/datasets/openbmb/RLAIF-V-Dataset">data</a> of RLAIF-V!</li>
+</ul></div>
+          </section>
+          <section class="panel prose-panel" id="brief-introduction-omit-in-toc">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>📜 Brief Introduction &lt;!-- omit in toc --&gt;</h2>
+            </div>
+            <div class="prose"><p>We introduce RLAIF-V, a novel framework that aligns MLLMs in a fully open-source paradigm for super GPT-4V trustworthiness.  RLAIF-V maximally exploits the open-source feedback from two key perspectives, including high-quality feedback data and online feedback learning algorithm. Notable features of RLAIF-V include:</p>
+<ul>
+<li>💪 <strong>Super GPT-4V Trustworthiness via Open-source Feedback</strong>. By learning from open-source AI feedback, RLAIF-V 12B achieves super GPT-4V trustworthiness in both generative and discriminative tasks.</li>
+</ul>
+<table align="center">
+    <p align="center">
+      <img src="examples/introduction1.png" width="80%" alt="introduction1" />
+    </p>
+</table>
+
+<ul>
+<li>🤝 <strong>High-quality Generalizable Feedback Data (Figure 4)</strong>. The feedback data used by RLAIF-V <strong>effectively reduce the hallucination of different MLLMs</strong>.</li>
+</ul>
+<table align="center">
+    <p align="center">
+      <img src="examples/introduction2.jpg" width="80%" alt="introduction2" />
+    </p>
+</table>
+
+<ul>
+<li>🚀 <strong>Inference-time Scaling by RLAIF-V reward (Figure 5)</strong>. RLAIF-V reward consistently improves the trustworthiness performance of different models when scaling up inference budgets.</li>
+</ul></div>
+          </section>
+          <section class="panel prose-panel" id="contents-omit-in-toc">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>📌Contents &lt;!-- omit in toc --&gt;</h2>
+            </div>
+            <div class="prose"><ul>
+<li><a href="#dataset">Dataset</a></li>
+<li><a href="#install">Install</a></li>
+<li><a href="#model-weights">Model Weights</a></li>
+<li><a href="#inference">Inference</a></li>
+<li><a href="#data-generation">Data Generation</a></li>
+<li><a href="#train">Train</a></li>
+<li><a href="#evaluation">Evaluation</a></li>
+<li><a href="#object-halbench">Object HalBench</a></li>
+<li><a href="#mmhal-bench">MMHal Bench</a></li>
+<li><a href="#refomb">RefoMB</a></li>
+<li><a href="#citation">Citation</a></li>
+</ul></div>
+          </section>
+          <section class="panel prose-panel" id="dataset">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>Dataset</h2>
+            </div>
+            <div class="prose"><p>We present the <a href="https://huggingface.co/datasets/openbmb/RLAIF-V-Dataset">RLAIF-V Dataset</a>, which is an AI generated preference dataset covering diverse range of tasks and domains. This open-source multimodal preference datasets contains <strong>83,132 high-quality comparison pairs</strong>. The dataset contains the generated preference pairs in each training iteration of different models, including LLaVA 1.5 7B, OmniLMM 12B and MiniCPM-V.</p></div>
+          </section>
+          <section class="panel prose-panel" id="install">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>Install</h2>
+            </div>
+            <div class="prose"><ol>
+<li>Clone this repository and navigate to RLAIF-V folder</li>
+</ol>
+<pre><code class="language-bash">git clone https://github.com/RLHF-V/RLAIF-V.git
+cd RLAIF-V
+</code></pre>
+<ol start="2">
+<li>Install package</li>
+</ol>
+<pre><code class="language-bash">conda create -n rlaifv python=3.10 -y
+conda activate rlaifv
+pip install -e .
+</code></pre>
+<ol start="3">
+<li>Install required spaCy model</li>
+</ol>
+<pre><code class="language-bash">wget https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.7.3/en_core_web_trf-3.7.3.tar.gz
+pip install en_core_web_trf-3.7.3.tar.gz
+</code></pre></div>
+          </section>
+          <section class="panel prose-panel" id="model-weights">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>Model Weights</h2>
+            </div>
+            <div class="prose"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Description</th>
+<th style="text-align: center;">Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RLAIF-V 7B</td>
+<td>The most trustworthy variant on LLaVA 1.5</td>
+<td style="text-align: center;"><a href="https://huggingface.co/openBMB/RLAIF-V-7B">🤗</a></td>
+</tr>
+<tr>
+<td>RLAIF-V 12B</td>
+<td>Based on OmniLMM-12B, achieving super GPT-4V trustworthiness.</td>
+<td style="text-align: center;"><a href="https://huggingface.co/openBMB/RLAIF-V-12B">🤗</a></td>
+</tr>
+</tbody>
+</table></div>
+          </section>
+          <section class="panel prose-panel" id="inference">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>Inference</h2>
+            </div>
+            <div class="prose"><p>We provide a simple example to show how to use RLAIF-V.</p>
+<pre><code class="language-python">
+from chat import RLAIFVChat, img2base64
+
+chat_model = RLAIFVChat('openBMB/RLAIF-V-7B')  # or 'openBMB/RLAIF-V-12B'
+image_path=&quot;./examples/test.jpeg&quot;
+msgs = &quot;Describe in detail the people in the picture.&quot;
+inputs = {&quot;image&quot;: image_path, &quot;question&quot;: msgs}
+answer = chat_model.chat(inputs)
+print(answer)
+
+</code></pre>
+<p>You can also run this example by executing the following script:</p>
+<pre><code class="language-bash">python chat.py
+</code></pre>
+<details>
+  <summary>
+    <b>Inputs and expected outputs of the example</b>
+  </summary>
+
+
+
+<div align="center">
+<img src="examples/test.jpeg" width="500px">
+</div>
+
+**Question:**
+
+Why did the car in the picture stop?
+
+**Expected outputs:**
+
+In the picture, a car stopped on the road due to the presence of a sheep on the roadway. The car likely stopped to allow the sheep to safely move out of the way or avoid any potential accidents with the animal. This situation highlights the importance of being cautious and attentive while driving, especially in areas where animals may roam near roads.
+
+</details></div>
+          </section>
+          <section class="panel prose-panel" id="data-generation">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>Data Generation</h2>
+            </div>
+            <div class="prose"><ol>
+<li>Environment Setup</li>
+</ol>
+<p>We provide the OmniLMM 12B model and the MiniCPM-Llama3-V 2.5 model for feedback generation. If you wish to use the MiniCPM-Llama3-V 2.5 for giving feedback, please configure its inference environment according to the instructions in the <a href="https://github.com/OpenBMB/MiniCPM-V">MiniCPM-V GitHub repository</a>.</p>
+<p>Please download our fine-tuned Llama3 8B models: <a href="https://thunlp.oss-cn-qingdao.aliyuncs.com/rlaifv_llama3_split_model.tar.gz">split model</a> and <a href="https://thunlp.oss-cn-qingdao.aliyuncs.com/rlaifv_llama3_changeq_model.tar.gz">question transformation model</a>, and store them in the <code>./models/llama3_split</code> folder and the <code>./models/llama3_changeq</code> folder respectively.</p>
+<ol start="2">
+<li>OmniLMM 12B Model Feedback</li>
+</ol>
+<p>The following script demonstrates using the LLaVA-v1.5-7b model to generate candidate answers and the OmniLMM 12B model to provide feedback.</p>
+<pre><code class="language-bash">mkdir ./results
+bash ./script/data_gen/run_data_pipeline_llava15_omni.sh
+</code></pre>
+<ol start="3">
+<li>MiniCPM-Llama3-V 2.5 Model Feedback</li>
+</ol>
+<p>The following script demonstrates using the LLaVA-v1.5-7b model to generate candidate answers and the MiniCPM-Llama3-V 2.5 model to provide feedback. First, replace <code>minicpmv_python</code> in <code>./script/data_gen/run_data_pipeline_llava15_minicpmv.sh</code> with the Python path of the MiniCPM-V environment you created.</p>
+<pre><code class="language-bash">mkdir ./results
+bash ./script/data_gen/run_data_pipeline_llava15_minicpmv.sh
+</code></pre></div>
+          </section>
+          <section class="panel prose-panel" id="train">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>Train</h2>
+            </div>
+            <div class="prose"><ol>
+<li>Prepare data (Optional)</li>
+</ol>
+<p>If you can access huggingface dataset, you can skip this step, we will automatically download the <a href="https://huggingface.co/datasets/openbmb/RLAIF-V-Dataset">RLAIF-V Dataset</a>.</p>
+<p>If you already downloaded the dataset, you can replace 'openbmb/RLAIF-V-Dataset' to your dataset path [here]<code>muffin/data/datasets.py</code> line 38 at Line 38.</p>
+<ol start="2">
+<li>Training</li>
+</ol>
+<p>Here, we provide a training script to train the model in <strong>1 iteration</strong>. The <code>max_step</code> parameter should be adjusted according to the amount of your data.</p>
+<ul>
+<li><strong>Fully Fine-tuning</strong></li>
+</ul>
+<p>Run the following command to start fully fine-tuning.</p>
+<pre><code class="language-bash">bash ./script/train/llava15_train.sh
+</code></pre>
+<ul>
+<li><strong>LoRA</strong></li>
+</ul>
+<p>Run the following command to start lora training.</p>
+<pre><code class="language-bash">pip install peft 
+bash ./script/train/llava15_train_lora.sh
+</code></pre>
+<ol start="3">
+<li>Iterative alignment</li>
+</ol>
+<p>To reproduce the iterative training process in the paper, you need to do the following steps for 4 times:
+- <strong>S1. Data generation.</strong></p>
+<p>Follow the instructions in <a href="https://github.com/RLHF-V/RLAIF-V?tab=readme-ov-file#data-generation">data generation</a> to generate preference pairs for the base model. Convert the generated jsonl file to huggingface parquet.
+- <strong>S2. Change training config.</strong></p>
+<p>In dataset code, replace <code>'openbmb/RLAIF-V-Dataset'</code> [here]<code>muffin/data/datasets.py</code> line 38 to your data path.</p>
+<p>In [training script]<code>script/train/llava15_train.sh</code>, replace <code>--data_dir</code> with a new directory, replace <code>--model_name_or_path</code> with the base model path, set <code>--max_step</code> to the number of steps for 4 epoch, set <code>--save_steps</code> to the number of steps for 1/4 epoch.
+- <strong>S3. Do DPO training.</strong></p>
+<p>Run the training script to train the base model.
+- <strong>S4. Choose base model for next iteration.</strong></p>
+<p>Evaluate each checkpoint on Object HalBench and MMHal Bench, choose the best-performed checkpoint as the base model in the next iteration.</p></div>
+          </section>
+          <section class="panel prose-panel" id="evaluation">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>Evaluation</h2>
+            </div>
+            <div class="prose"><h3 id="object-halbench">Object HalBench</h3>
+<ol>
+<li>Prepare COCO2014 annotations</li>
+</ol>
+<p>The evaluation of Object HalBench relies on the caption and segmentation annotations from the COCO2014 dataset. Please first download the COCO2014 dataset from the COCO dataset's official website.</p>
+<pre><code class="language-bash">mkdir coco2014
+cd coco2014
+
+wget http://images.cocodataset.org/annotations/annotations_trainval2014.zip
+
+unzip annotations_trainval2014.zip
+</code></pre>
+<ol start="2">
+<li>Inference, evaluation, and summarization</li>
+</ol>
+<p>Please replace <code>{YOUR_OPENAI_API_KEY}</code> with a valid OpenAI api-key.</p>
+<p><strong>Note: The evaluation is based on <code>gpt-3.5-turbo-0613</code>.</strong></p>
+<pre><code class="language-bash"># cd RLAIF-V
+
+bash ./script/eval/eval_rlaifv_objhal.sh ./RLAIF-V_weight ./results/RLAIF-V ./coco2014/annotations {YOUR_OPENAI_API_KEY}
+</code></pre>
+<h3 id="mmhal-bench">MMHal Bench</h3>
+<ol>
+<li>Prepare MMHal Data</li>
+</ol>
+<p>Please download the MMHal evaluation data <a href="https://drive.google.com/file/d/1mQyAbeGgRyiVV6qjVkUI1uY_g9E-bDTH/view?usp=sharing">here</a>, and save the file in <code>eval/data</code>.</p>
+<ol start="2">
+<li>Run the following script to generate for MMHal Bench:</li>
+</ol>
+<p><strong>Note: The evaluation is based on <code>gpt-4-1106-preview</code>.</strong></p>
+<pre><code class="language-bash"># cd RLAIF-V
+
+bash ./script/eval/eval_rlaifv_mmhal.sh ./RLAIF-V_weight ./results/RLAIF-V {YOUR_OPENAI_API_KEY}
+</code></pre>
+<h3 id="refomb">RefoMB</h3>
+<ol>
+<li>Preparation</li>
+</ol>
+<p>To use GPT-4 evaluation, please first run <code>pip install openai==0.28</code> to install openai package. Next, change the <code>openai.base</code> and <code>openai.api_key</code> in <code>eval/gpt4.py</code> into your own setting.</p>
+<p>Evaluation data for dev set can be found at <code>eval/data/RefoMB_dev.jsonl</code>. You need to download each image from the <code>image_url</code> key in each line.</p>
+<ol start="2">
+<li>Evaluation for overall score</li>
+</ol>
+<p>Save your model answer in <code>answer</code> key of the input data file <code>eval/data/RefoMB_dev.jsonl</code>, for example:</p>
+<pre><code>{
+    &quot;image_url&quot;: &quot;https://thunlp.oss-cn-qingdao.aliyuncs.com/multimodal_openmme_test_20240319__20.jpg&quot;,
+    &quot;question&quot;: &quot;What is the background of the image?&quot;,
+    &quot;type&quot;: &quot;Coarse Perception&quot;,
+    &quot;split&quot;: &quot;dev&quot;,
+    &quot;answer&quot;: &quot;The background of the image features trees, suggesting that the scene takes place outdoors.&quot;,
+    &quot;gt_description&quot;: &quot;......&quot;
+}
+</code></pre>
+<p>Run the following script to evaluate your model result:</p>
+<pre><code>save_dir=&quot;YOUR SAVING DIR&quot;
+model_ans_path=&quot;YOUR MODEL ANSWER PATH&quot;
+model_name=&quot;YOUR MODEL NAME&quot;
+
+bash ./script/eval/run_refobm_overall.sh $save_dir $model_ans_path $model_name
+</code></pre>
+<ol start="3">
+<li>Evaluation for hallucination score</li>
+</ol>
+<p>After evaluating the overall score, an evaluation result file will be created with name <code>A-GPT-4V_B-${model_name}.json</code>. Using this evaluation result file to calculate the hallucination score as follows:</p>
+<pre><code>eval_result=&quot;EVAL RESULT FILE PATH, e.g. 'A-GPT-4V_B-${model_name}'&quot;
+# Do not include &quot;.json&quot; in your file path!
+
+bash ./script/eval/run_refomb_hall.sh $eval_result
+</code></pre>
+<ol start="4">
+<li><strong>Note:</strong> For better stability, we recommend you to evaluate more than <strong>3 times</strong> and use the <strong>average score</strong> as the final model score.</li>
+</ol></div>
+          </section>
+          <section class="panel prose-panel" id="licenses-omit-in-toc">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>Licenses &lt;!-- omit in toc --&gt;</h2>
+            </div>
+            <div class="prose"><p><a href="https://github.com/tatsu-lab/stanford_alpaca/blob/main/LICENSE"><img alt="Code License" src="https://img.shields.io/badge/Code%20License-Apache_2.0-green.svg"></a>
+<a href="https://github.com/tatsu-lab/stanford_alpaca/blob/main/DATA_LICENSE"><img alt="Data License" src="https://img.shields.io/badge/Data%20License-CC%20By%20NC%204.0-red.svg"></a></p>
+<p><strong>Usage and License Notices</strong>: The data, code, and checkpoint are intended and licensed for research use only. They are also restricted to uses that follow the license agreement of LLaMA, Vicuna, and Chat GPT. The dataset is CC BY NC 4.0 (allowing only non-commercial use) and models trained using the dataset should not be used outside of research purposes.</p></div>
+          </section>
+          <section class="panel prose-panel" id="acknowledgement-omit-in-toc">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>Acknowledgement &lt;!-- omit in toc --&gt;</h2>
+            </div>
+            <div class="prose"><ul>
+<li><a href="https://github.com/RLHF-V/RLHF-V">RLHF-V</a>: The codebase we built upon.</li>
+<li><a href="https://github.com/haotian-liu/LLaVA">LLaVA</a>: The instruction model and labeler model of RLAIF-V-7B.</li>
+<li><a href="https://github.com/OpenBMB/MiniCPM-V">MiniCPM-V</a>: The instruction model and labeler model of RLAIF-V-12B.</li>
+<li><a href="https://github.com/OpenBMB/MiniCPM-o">MiniCPM-o</a>: The end-to-end omni-modal model using RLAIF-V method for alignment.</li>
+</ul></div>
+          </section>
+          <section class="panel prose-panel" id="citation">
+            <div class="section-heading">
+              <span class="section-heading__kicker">Section</span>
+              <h2>Citation</h2>
+            </div>
+            <div class="prose"><p>If you find our model/code/data/paper helpful, please consider cite our papers 📝 and star us ⭐️！</p>
+<pre><code class="language-bibtex">@article{yu2023rlhf,
+  title={Rlhf-v: Towards trustworthy mllms via behavior alignment from fine-grained correctional human feedback},
+  author={Yu, Tianyu and Yao, Yuan and Zhang, Haoye and He, Taiwen and Han, Yifeng and Cui, Ganqu and Hu, Jinyi and Liu, Zhiyuan and Zheng, Hai-Tao and Sun, Maosong and others},
+  journal={arXiv preprint arXiv:2312.00849},
+  year={2023}
+}
+
+@article{yu2024rlaifv,
+  title={RLAIF-V: Open-Source AI Feedback Leads to Super GPT-4V Trustworthiness},
+  author={Tianyu Yu and Haoye Zhang and Qiming Li and Qixin Xu and Yuan Yao and Da Chen and Xiaoman Lu and Ganqu Cui and Yunkai Dang and Taiwen He and Xiaocheng Feng and Jun Song and Bo Zheng and Zhiyuan Liu and Tat-Seng Chua and Maosong Sun},
+  journal={arXiv preprint arXiv:2405.17220},
+  year={2024},
+}
+</code></pre></div>
+          </section>
+
+
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>RLAIF-V: Open-Source AI Feedback Leads to Super GPT-4V Trustworthiness</p>
+      </footer>
+    </div>
+
+    <script src="assets/main.js"></script>
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] },
+        svg: { fontCache: 'global' }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  </body>
+</html>
